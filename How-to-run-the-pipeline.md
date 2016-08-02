@@ -7,10 +7,21 @@
     $ cd snp-discovery-pipeline  
     $ chmod u+x *.pl *.py *.sh
 
-3. Copy the sample.config as "config" file. Modify the parameters accordingly using a text editor (eg. vim).
+3. Copy the sample.config as "config" file. Modify the parameters accordingly using a text editor (eg. vim). Assign partition=batch using the Tux server while partition=pool using the Duke server.
 
     $ cp sample.config config
     $ vi config
 
+4. After editing config file, create input information file input.info using createInput.sh. The createInput.sh will read the config file for the directory of input files. Check the output file input.info and see if there are extra rows and delete unnecessary rows. 
+
+    $ ./createInput.sh
+
+5. Run the pipeline by submitting through the job scheduler the script snp.sh.
+
+    $ sbatch snp.sh  
+
+6. Check the queue. The initial script creates the output directories, then check for the formatted reference before proceeding with the alignment.
+
+    $ squeue
 
 
