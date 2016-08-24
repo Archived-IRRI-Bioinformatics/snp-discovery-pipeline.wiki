@@ -24,6 +24,6 @@ Note: The input fastq files are located at /home/irri-bioinformatics/3kRG/irri c
 
 6. Check the queue. The initial script creates the output directories, then check for the formatted reference before proceeding with the alignment.
 
-    $ squeue
+    $ squeue -u user.name
 
 
