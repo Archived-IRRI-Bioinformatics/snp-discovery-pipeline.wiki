@@ -7,23 +7,25 @@
     `$ cd snp-discovery-pipeline`   
     `$ chmod a+x *.pl *.py *.sh`
 
-3. Copy the sample.config as "config" file. 
+3. Copy the **sample.config** as **config** file. 
 
     `$ cp sample.config config`   
 
-4. Open config using a text editor and modify the parameters accordingly. See [Config Parameter Descriptions](https://github.com/IRRI-Bioinformatics/snp-discovery-pipeline/wiki/Config-parameters-description) page.
+4. Open **config** using a text editor and modify the parameters accordingly. See [Config Parameter Descriptions](https://github.com/IRRI-Bioinformatics/snp-discovery-pipeline/wiki/Config-parameters-description) page.
  
     `$ vi config`
 
-4. After editing config file, create input information file input.info using createInput.sh. The createInput.sh will read the config file for the directory of input files. Check the output file input.info and see if there are extra rows and delete unnecessary rows. Note: The input fastq files are located at /home/irri-bioinformatics/3kRG/irri containing 10 disks. It is recommended to run the pipeline per disk due to the 7-day limit of the job scheduler. 
+5. Run createInput.sh. 
 
     `$ ./createInput.sh`
 
-5. Run the pipeline by submitting through the job scheduler the script snp.sh.
+6. Check file **input.info**. It should only contain a sample name and the number of fastq files. For example: IRIS_313-8771:12. Remove the rows that do not fit the description. 
+
+7. Run the pipeline by submitting the script **snp.sh** through the job scheduler.
 
     `$ sbatch snp.sh`  
 
-6. Check the queue. The initial script creates the output directories, then check for the formatted reference before proceeding with the alignment.
+8. Check the queue. The initial script creates the output directories, then check for the formatted reference before proceeding with the alignment.
 
     `$ squeue -u user.name`
 
